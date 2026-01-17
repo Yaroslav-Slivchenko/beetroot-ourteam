@@ -1,0 +1,415 @@
+@charset "UTF-8";
+/**
+  Нормализация блочной модели
+ */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+/**
+  Убираем внутренние отступы слева тегам списков,
+  у которых есть атрибут class
+ */
+:where(ul, ol):where([class]) {
+  padding-left: 0;
+}
+
+/**
+  Убираем внешние отступы body и двум другим тегам,
+  у которых есть атрибут class
+ */
+body,
+:where(blockquote, figure, fieldset):where([class]) {
+  margin: 0;
+}
+
+/**
+  Убираем внешние отступы вертикали нужным тегам,
+  у которых есть атрибут class
+ */
+:where(h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+dl):where([class]) {
+  margin-block: 0;
+}
+
+:where(dd[class]) {
+  margin-left: 0;
+}
+
+:where(fieldset[class]) {
+  padding: 0;
+  border: none;
+}
+
+/**
+  Убираем стандартный маркер маркированному списку,
+  у которого есть атрибут class
+ */
+:where(ul[class]) {
+  list-style: none;
+}
+
+:where(address[class]) {
+  font-style: normal;
+}
+
+/**
+  Обнуляем вертикальные внешние отступы параграфа,
+  объявляем локальную переменную для внешнего отступа вниз,
+  чтобы избежать взаимодействие с более сложным селектором
+ */
+p {
+  --paragraphMarginBottom: 24px;
+  margin-block: 0;
+}
+
+/**
+  Внешний отступ вниз для параграфа без атрибута class,
+  который расположен не последним среди своих соседних элементов
+ */
+p:where(:not([class]):not(:last-child)) {
+  margin-bottom: var(--paragraphMarginBottom);
+}
+
+/**
+  Упрощаем работу с изображениями и видео
+ */
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/**
+  Наследуем свойства шрифт для полей ввода
+ */
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+html {
+  /**
+    Пригодится в большинстве ситуаций
+    (когда, например, нужно будет "прижать" футер к низу сайта)
+   */
+  height: 100%;
+  /**
+    Плавный скролл
+   */
+  scroll-behavior: smooth;
+}
+
+body {
+  /**
+    Пригодится в большинстве ситуаций
+    (когда, например, нужно будет "прижать" футер к низу сайта)
+   */
+  min-height: 100%;
+  /**
+    Унифицированный интерлиньяж
+   */
+  line-height: 1.5;
+}
+
+/**
+  Нормализация высоты элемента ссылки при его инспектировании в DevTools
+ */
+a:where([class]) {
+  display: inline-flex;
+}
+
+/**
+  Курсор-рука при наведении на элемент
+ */
+button,
+label {
+  cursor: pointer;
+}
+
+/**
+  Убирает серую подсветку при тапе на мобильных устройствах (iOS/Android)
+ */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/**
+  Приводим к единому цвету svg-элементы
+  (за исключением тех, у которых уже указан
+  атрибут fill со значением 'none' или начинается с 'url')
+ */
+:where([fill]:not([fill=none],
+[fill^=url])) {
+  fill: currentColor;
+}
+
+/**
+  Приводим к единому цвету svg-элементы
+  (за исключением тех, у которых уже указан
+  атрибут stroke со значением 'none')
+ */
+:where([stroke]:not([stroke=none],
+[stroke^=url])) {
+  stroke: currentColor;
+}
+
+/**
+  Чиним баг задержки смены цвета при взаимодействии с svg-элементами
+ */
+svg * {
+  transition-property: fill, stroke;
+}
+
+/**
+  Приведение рамок таблиц в классический 'collapse' вид
+ */
+:where(table) {
+  border-collapse: collapse;
+  border-color: currentColor;
+}
+
+/**
+  Удаляем все анимации и переходы для людей,
+  которые предпочитают их не использовать
+ */
+/*
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}*/
+@font-face {
+  font-family: "OpenSans-Bold";
+  src: url("../fonts/OpenSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Raleway-Regular";
+  src: url("../fonts/Raleway-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Raleway-Medium";
+  src: url("../fonts/Raleway-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto-Black";
+  src: url("../fonts/Roboto-Black.woff2'") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+.container {
+  max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
+  padding-inline: var(--container-padding-x);
+  margin-inline: auto;
+}
+@media (max-width: 1281px) {
+  .container {
+    padding-inline: 40px;
+  }
+}
+@media (max-width: 1023px) {
+  .container {
+    padding-inline: 30px;
+  }
+}
+@media (max-width: 767px) {
+  .container {
+    padding-inline: 24px;
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  border: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  clip-path: inset(100%) !important;
+  clip: rect(0 0 0 0) !important;
+  overflow: hidden !important;
+}
+
+@media (max-width: 767px) {
+  .hidden-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .visible-mobile {
+    display: none !important;
+  }
+}
+
+:root {
+  --light-color: #FFFFFF;
+  --dark-color: #333333;
+  --gray-color: #666666;
+  --alt-gray-color: #CCCCCC;
+  --yellow-color: #FFCC00;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrown {
+  font-family: Raleway-Medium, sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  color: #898F8F;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.title {
+  font-family: Roboto-Black, sans-serif;
+  font-size: 60px;
+  line-height: 66px;
+  color: var(--yellow-color);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.line-wrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.line {
+  width: 210px;
+  border-bottom: 1px solid var(--yellow-color);
+}
+.line:first-child {
+  margin-right: 5px;
+}
+.line:last-child {
+  margin-left: 5px;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  column-gap: 85px;
+}
+.content__line {
+  height: 560px;
+  border-right: 1px solid var(--yellow-color);
+}
+.content__text-wrapper {
+  width: 432px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.content__title {
+  font-family: Roboto-Black, sans-serif;
+  font-size: 36px;
+  color: var(--gray-color);
+  margin-bottom: 30px;
+}
+.content__title-small {
+  font-family: Raleway-Regular, sans-serif;
+  font-size: 24px;
+  line-height: 36px;
+  color: var(--gray-color);
+  margin-bottom: 30px;
+}
+.content__text-line {
+  width: 100px;
+  border-bottom: 1px solid var(--yellow-color);
+  margin-bottom: 30px;
+}
+.content__dash-line {
+  margin-bottom: 25px;
+}
+.content__social-list {
+  display: flex;
+  column-gap: 5px;
+  margin-bottom: 50px;
+}
+@media (hover: hover) {
+  .content__social-link:hover {
+    opacity: 0.8;
+  }
+}
+@media (hover: none) {
+  .content__social-link:active {
+    opacity: 0.8;
+  }
+}
+.content__paragraph {
+  font-family: Raleway-Medium, sans-serif;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--dark-color);
+  text-align: center;
+  margin-bottom: 20px;
+}
+.content__button {
+  border: 1px solid var(--yellow-color);
+  background-color: var(--light-color);
+  padding: 5px 10px;
+  box-sizing: border-box;
+  font-family: OpenSans-Bold, sans-serif;
+  font-size: 14px;
+  line-height: 14px;
+  text-transform: uppercase;
+  color: var(--dark-color);
+}
+@media (hover: hover) {
+  .content__button:hover {
+    opacity: 0.8;
+    border-color: lawngreen;
+  }
+}
+@media (hover: none) {
+  .content__button:active {
+    opacity: 0.8;
+    border-color: lawngreen;
+  }
+}
+
+/*# sourceMappingURL=styles.css.map */

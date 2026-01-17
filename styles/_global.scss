@@ -1,0 +1,17 @@
+@use './utils' as *;
+
+:root {
+  --light-color: #FFFFFF;
+  --dark-color: #333333;
+  --gray-color: #666666;
+  --alt-gray-color: #CCCCCC;
+  --yellow-color: #FFCC00;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+

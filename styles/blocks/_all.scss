@@ -1,0 +1,141 @@
+@use '../utils' as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrown {
+  font-family: Raleway-Medium, sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  color: #898F8F;
+  text-transform: uppercase;
+
+  margin-bottom: 15px;
+}
+
+.title {
+  font-family: Roboto-Black, sans-serif;
+  font-size: 60px;
+  line-height: 66px;
+  color: var(--yellow-color);
+  text-transform: uppercase;
+
+  margin-bottom: 40px;
+}
+
+.line-wrapper {
+  display: flex;
+  align-items: center;
+
+  margin-bottom: 40px;
+}
+
+.line {
+  width: 210px;
+  border-bottom: 1px solid var(--yellow-color);
+
+  &:first-child {
+    margin-right: 5px;
+  }
+
+  &:last-child {
+    margin-left: 5px;
+  }
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  column-gap: 85px;
+
+  &__line {
+    height: 560px;
+    border-right: 1px solid var(--yellow-color);
+  }
+
+  &__text-wrapper {
+    width: 432px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__title {
+    font-family: Roboto-Black, sans-serif;
+    font-size: 36px;
+    color: var(--gray-color);
+
+    margin-bottom: 30px;
+  }
+
+  &__title-small {
+    font-family: Raleway-Regular, sans-serif;
+    font-size: 24px;
+    line-height: 36px;
+    color: var(--gray-color);
+
+    margin-bottom: 30px;
+  }
+
+  &__text-line {
+    width: 100px;
+    border-bottom: 1px solid var(--yellow-color);
+
+    margin-bottom: 30px;
+  }
+
+  &__dash-line {
+    margin-bottom: 25px;
+  }
+
+  &__social-list {
+    display: flex;
+    column-gap: 5px;
+
+    margin-bottom: 50px;
+  }
+
+  &__social-link {
+
+
+    @include hover {
+      opacity: 0.8;
+    }
+  }
+
+  &__paragraph {
+    font-family: Raleway-Medium, sans-serif;
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--dark-color);
+    text-align: center;
+
+    margin-bottom: 20px;
+  }
+
+  &__button {
+    border: 1px solid var(--yellow-color);
+    background-color: var(--light-color);
+    padding: 5px 10px;
+    box-sizing: border-box;
+
+    font-family: OpenSans-Bold, sans-serif;
+    font-size: 14px;
+    line-height: 14px;
+    text-transform: uppercase;
+    color: var(--dark-color);
+
+    @include hover {
+      opacity: 0.8;
+      border-color: lawngreen;
+    }
+  }
+}
+
+
+
+
